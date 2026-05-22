@@ -4,11 +4,28 @@
  */
 package packagee;
 
+import com.uninorte.ospedale.view.AdminView;
+import com.uninorte.ospedale.model.entity.Prescription;
+import com.uninorte.ospedale.model.entity.Hospitalization;
+import com.uninorte.ospedale.model.entity.Appointment;
+import com.uninorte.ospedale.model.entity.Doctor;
+import com.uninorte.ospedale.model.entity.Patient;
+import com.uninorte.ospedale.model.entity.Administrator;
+import com.uninorte.ospedale.model.entity.User;
+import com.uninorte.ospedale.model.enums.Specialty;
+import com.uninorte.ospedale.model.enums.RoomType;
+import com.uninorte.ospedale.model.enums.HospitalizationStatus;
+import com.uninorte.ospedale.model.enums.AppointmentStatus;
+import com.uninorte.ospedale.view.LoginView;
 import java.awt.Color;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
+import com.uninorte.ospedale.controller.AuthController;
+import com.uninorte.ospedale.view.navigation.ViewNavigator;
+import com.uninorte.ospedale.controller.PatientController;
+
 
 /**
  *
@@ -24,13 +41,19 @@ public class NewJFrame111 extends javax.swing.JFrame {
     private ArrayList<Appointment>appointments;
     private Doctor doctor;
     private Patient patient;
-    public NewJFrame111(User user,Doctor doc, ArrayList<User> users,ArrayList<Hospitalization> hospitalizations,ArrayList<Appointment> appointments) {
+    private AuthController authController;
+    private ViewNavigator navigator;
+    private PatientController patientController;
+    public NewJFrame111(User user,Doctor doc, ArrayList<User> users,ArrayList<Hospitalization> hospitalizations,ArrayList<Appointment> appointments, AuthController authController, ViewNavigator navigator, PatientController patientController) {
         initComponents();
+        this.patientController = patientController;
         this.user = user;
         this.users =users;
         this.doctor = doc;
         this.hospitalizations = hospitalizations;
         this.appointments = appointments;
+        this.authController = authController;  
+        this.navigator = navigator;           
         if (user instanceof Administrator)
             jButton11.setVisible(true);
         else    
@@ -1155,15 +1178,15 @@ public class NewJFrame111 extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton9ActionPerformed
 
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
-        NewJFrame login = new NewJFrame();
+LoginView login = new LoginView(authController, patientController, navigator);
         this.setVisible(false);
         login.setVisible(true);
     }//GEN-LAST:event_jButton12ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        NewJFrame11 admin = new NewJFrame11(user,users,hospitalizations, appointments);
-        this.setVisible(false);
-        admin.setVisible(true);
+    this.dispose();
+    navigator.back();      
+    this.setVisible(false);
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
